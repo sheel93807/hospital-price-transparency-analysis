@@ -1,204 +1,115 @@
 # Raleigh Hospital Price Transparency Analysis
 
-## Project Overview
+## Executive summary
 
-This project evaluates whether publicly available hospital pricing data provides meaningful transparency and supports reliable price comparisons across healthcare organizations.
+Hospital pricing files can support competitive benchmarking, revenue cycle strategy and reporting quality improvement, but publishing prices alone does not make them comparable. Healthcare organizations need consistent procedure identifiers, complete pricing fields and reliable comparisons before they can use public pricing data to inform business decisions.
 
-The analysis combines pricing files from five Raleigh area hospitals and examines reporting completeness, procedure code standardization, pricing field availability, and published price variation.
+This independent analytics project evaluates 718,778 published pricing records from five Raleigh-area hospitals. Using Python, SQL Server and Power BI, it standardizes disparate reporting formats, assesses pricing availability and compares published charges for matching inpatient procedure groups (MS-DRGs).
 
-The project uses Python for data preparation, SQL Server for validation and analysis, and Power BI for interactive reporting and data exploration.
+The analysis identifies 640 MS-DRGs reported by at least three hospitals and examines 636 matching MS-DRGs between Duke Raleigh Hospital and UNC Rex Healthcare. The results show that relative pricing depends heavily on which price field is compared: UNC Rex reported lower gross charges for 55.82% of matching procedures, while Duke Raleigh reported lower cash prices for 94.34%.
 
-## Dashboard Preview
+The primary deliverable is a decision-support dashboard for healthcare finance, revenue cycle, pricing strategy and data governance teams. It is not a patient cost estimator or an assessment of actual hospital revenue, profitability or quality of care.
+
+## Business problem and objectives
+
+Healthcare organizations seeking to benchmark prices against peers face a data comparability problem. Published files may use different structures, coding systems and pricing fields. Comparing unstandardized records can produce misleading conclusions, obscure competitive differences and create unnecessary manual review.
+
+The project addresses four business questions:
+
+1. **Reporting quality:** Which hospitals and pricing fields offer enough usable information for comparison?
+2. **Competitive positioning:** How do published gross and cash charges differ for matching MS-DRGs?
+3. **Pricing strategy:** Do differences between gross and cash prices suggest areas that warrant a review of self-pay pricing policies?
+4. **Prioritization:** Which large price differences or data gaps should analysts investigate first?
+
+## Intended audience and business value
+
+| Stakeholder | Business need | How the analysis can help |
+|---|---|---|
+| Hospital finance and FP&A | Understand relative published price positioning | Benchmark comparable MS-DRGs and identify pricing outliers for further financial review |
+| Revenue cycle and pricing teams | Review self-pay pricing and chargemaster policies | Compare gross charges, cash charges and implied cash discounts; flag services for policy review |
+| Managed care and contracting teams | Prepare for payer and market discussions | Use published pricing ranges as preliminary market intelligence, subject to payer, plan and service comparability checks |
+| Data governance and compliance teams | Improve the usability of published pricing files | Identify missing fields, inconsistent codes and reporting formats that require investigation |
+| Healthcare researchers and policy analysts | Evaluate the practical usefulness of transparency data | Quantify reporting coverage and document barriers to reliable comparisons |
+| Patient financial advocates | Help patients understand published pricing options | Identify available cash-price information for further verification with providers; not an individualized estimate |
+
+The primary audience is hospital finance, revenue cycle and pricing leadership. Patients are potential downstream beneficiaries of more usable information, rather than the direct users of this analytical report.
+
+## Dashboard preview
 
 ![Hospital Price Transparency Dashboard](HospitalPriceTransparencyDataProjectSneakPeek.png)
 
-## Project Objective
+[View the complete dashboard PDF](Hospital_Price_Transparency_Sheeler_FinalPDF.pdf)
 
-Evaluate pricing transparency across five Raleigh area hospitals by examining reporting quality, standardizing procedure codes, and comparing published prices for similar services.
+## Key findings and business implications
 
-## Hospitals Included
+| Observed result | Business interpretation | Potential next action |
+|---|---|---|
+| UNC Rex had the lower gross charge for 55.82% of 636 matching MS-DRGs. | Gross-charge positioning differs across providers; neither provider is universally lower-priced. | Investigate comparable service groups where published gross charges are materially higher. |
+| Duke Raleigh had the lower cash price for 94.34% of matching MS-DRGs. | Gross-charge comparisons alone can misrepresent relative published self-pay pricing. | Benchmark cash pricing separately and review the self-pay pricing methodology. |
+| Average cash discounts were approximately 73% at Duke Raleigh and 40% at UNC Rex. | The relationship between gross and cash charges differs between the two hospitals. | Validate discount definitions and review whether the observed differences reflect intentional pricing policies. |
+| Duke Raleigh's average published cash charge was approximately $21,372 lower. | The matched procedure set shows a substantial difference in published cash prices. | Investigate service-level variation before considering policy changes; this is not a realized patient saving. |
+| The largest matched gross-charge difference exceeded $432,000. | Extreme published differences deserve targeted validation rather than automatic interpretation as overpricing. | Confirm coding, units, service scope and underlying source records with pricing owners. |
+| 640 MS-DRGs were reported by at least three hospitals; Holly Hill lacked comparable MS-DRGs. | Market comparisons are constrained by available shared identifiers and reporting scope. | Define comparison eligibility and keep noncomparable records separate rather than treating them as zero. |
+| Duke Raleigh contributed 57.66% of records; revenue and chargemaster codes accounted for more than 94% overall. | Raw record volume and coding mix can distort aggregate comparisons. | Segment analysis by hospital and code type, and use matched procedure groups for benchmarking. |
 
-- Duke Raleigh Hospital
-- UNC Rex Healthcare
-- WakeMed Raleigh Campus
-- WakeMed Mental Health & Well Being Hospital
-- Holly Hill Hospital
+Some hospitals reported shared MS-DRGs without the same pricing fields, further limiting comparisons. All results describe the analyzed published files, not current market prices or actual transactions.
 
-## Tools and Technologies
+## Recommended business actions
 
-- Python
-- Pandas
-- NumPy
-- SQL
-- SQL Server
-- SQL Server Management Studio
-- Power BI
-- Power Query
-- DAX
+1. **Establish a repeatable pricing data quality review.** Track field availability, valid identifiers, matched procedure coverage and source-file changes before benchmarking.
+2. **Separate gross and cash pricing benchmarks.** Use like-for-like MS-DRG comparisons and investigate material differences with revenue cycle and finance teams.
+3. **Create an exception review queue.** Prioritize missing fields and extreme price differences for source validation, including coding, units and service scope.
+4. **Validate findings against internal business data before decisions.** Combine verified pricing information with actual encounter volumes, payer mix, reimbursement, service costs and financial assistance policies to assess revenue, margin and affordability implications.
+5. **Monitor improvement over time.** If refreshed files are collected, track comparable coverage, pricing-field completeness, unresolved exceptions and changes in matched published prices.
 
-## Dataset Overview
+These are proposed follow-up actions, not interventions implemented at the hospitals. No realized savings, revenue improvements or compliance outcomes were measured.
 
-- 718,778 standardized pricing records
-- 5 Raleigh area hospitals
-- 16 standardized columns
-- 640 comparable MS DRG procedures reported by at least three hospitals
-- 3 627 MS DRG procedures reported by three hospitals
-- 4 13 MS DRG procedures reported by four hospitals
+## Dataset and sources
 
-The original files used different reporting structures. Duke Raleigh Hospital, WakeMed Raleigh Campus, WakeMed Mental Health & Well Being Hospital, and UNC Rex Healthcare used wide pricing formats with metadata and header differences. Holly Hill Hospital used a long payer level format.
+- 718,778 standardized pricing records across 16 columns
+- Five Raleigh-area hospitals
+- 640 MS-DRGs reported by at least three hospitals: 627 reported by three and 13 reported by four
+- 636 matching MS-DRGs with comparable gross and cash pricing fields between Duke Raleigh and UNC Rex
 
-## Data Source
+| Hospitals included |
+|---|
+| Duke Raleigh Hospital |
+| UNC Rex Healthcare |
+| WakeMed Raleigh Campus |
+| WakeMed Mental Health & Well Being Hospital |
+| Holly Hill Hospital |
 
-Hospital pricing files were obtained from the [Hospital Price Files Finder](https://hospitalpricingfiles.org/).
+Public machine-readable pricing files were obtained from the [Hospital Price Files Finder](https://hospitalpricingfiles.org/). Four hospitals used wide pricing formats with metadata and header differences; Holly Hill used a long payer-level format.
 
-> “Find machine readable and user friendly price transparency files for all hospitals.”
+MS-DRGs (Medicare Severity Diagnosis Related Groups) are inpatient classification groups, not individual procedures or patient encounters.
 
-## Project Workflow
+## Analytical workflow
 
-### 1 Hospital Pricing Files
+**Python and Pandas:** Inspected file structures, removed metadata and invalid header rows, standardized column names and procedure identifiers, converted pricing fields to numeric values, addressed missing values, preserved meaningful payer-level records and validated combined record counts.
 
-Collected publicly available machine readable hospital pricing files from the Hospital Price Files Finder.
+**SQL Server:** Reviewed data completeness and code distributions, normalized MS-DRG identifiers, identified shared groups, compared matching hospital prices, calculated gross-charge differences and created reporting views.
 
-### 2 Python Data Preparation
+**Power BI, Power Query and DAX:** Developed a six-page interactive report to communicate findings, support price exploration and document methodology.
 
-Used Python and Pandas to:
+### SQL reporting views
 
-- Inspect source file structures
-- Remove metadata and invalid header rows
-- Standardize column names
-- Clean procedure codes and descriptions
-- Convert pricing fields to numeric values
-- Address missing values
-- Validate record counts
-- Preserve meaningful payer level records
-- Combine the cleaned files into one standardized dataset
+| View | Purpose |
+|---|---|
+| `vw_normalized_drg_prices` | Standardizes MS-DRG identifiers and prepares pricing records for comparison. |
+| `vw_shared_drg_comparison` | Identifies MS-DRGs reported by at least three hospitals. |
+| `vw_drg_hospital_comparison` | Supports hospital-level price exploration. |
+| `vw_duke_unc_drg_comparison` | Aligns Duke Raleigh and UNC Rex gross charges, calculates absolute differences and identifies the higher published charge. |
 
-### 3 SQL Server Analysis
+## Report pages
 
-Used SQL Server to:
-
-- Validate the combined dataset
-- Review reporting completeness
-- Analyze procedure code distributions
-- Normalize MS DRG codes
-- Identify shared procedures
-- Compare matching hospital prices
-- Calculate gross charge differences
-- Create analysis views for Power BI
-
-### 4 Power BI Reporting
-
-Developed a six page interactive report containing:
-
-1.  Executive Overview
-2.  Reporting Completeness and Data Availability
-3.  Comparable MS DRG Pricing Analysis
-4.  MS DRG Procedure Price Explorer
-5.  MS DRG Gross Charge Difference Analysis
-6.  Methodology, Definitions, and Limitations
-
-## SQL Views
-
-The SQL analysis includes the following views:
-
-### `vw_normalized_drg_prices`
-
-Standardizes MS DRG codes and prepares procedure pricing records for comparison.
-
-### `vw_shared_drg_comparison`
-
-Identifies MS DRG procedures reported by at least three hospitals.
-
-### `vw_drg_hospital_comparison`
-
-Supports hospital level procedure exploration in Power BI.
-
-### `vw_duke_unc_drg_comparison`
-
-Places Duke Raleigh and UNC Rex gross charges on the same row, calculates the absolute difference, and identifies the hospital with the higher published gross charge.
-
-## Dashboard Pages
-
-### Executive Overview
-
-Introduces the dataset through:
-
-- Published pricing records by hospital
-- Procedure code distribution
-- Comparable MS DRG count
-- Project objective
-- Key dataset findings
-
-### Reporting Completeness and Data Availability
-
-Evaluates the percentage of records containing:
-
-- Gross charges
-- Cash charges
-- Minimum negotiated charges
-- Maximum negotiated charges
-
-This page also compares procedure code composition across hospitals.
-
-### Comparable MS DRG Pricing Analysis
-
-Compares Duke Raleigh Hospital and UNC Rex Healthcare across 636 matching MS DRG procedures.
-
-The page includes:
-
-- Average gross charge
-- Average cash charge
-- Average cash discount
-- Lower gross price comparison
-- Lower cash price comparison
-
-### MS DRG Procedure Price Explorer
-
-Allows users to select:
-
-- Hospital
-- MS DRG code
-- Procedure description
-
-The page displays available gross, cash, minimum, and maximum charges for the selected procedure. Missing pricing fields are clearly identified as not reported.
-
-### MS DRG Gross Charge Difference Analysis
-
-Ranks the twenty matching MS DRG procedures with the largest published gross charge differences between Duke Raleigh Hospital and UNC Rex Healthcare.
-
-### Methodology, Definitions, and Limitations
-
-Documents:
-
-- Project workflow
-- Analytical decisions
-- Important pricing definitions
-- Reporting limitations
-- Project conclusions
-
-## Key Findings
-
-- Duke Raleigh Hospital contributed 57.66 percent of the combined pricing records.
-
-- Revenue Codes and Chargemaster Codes accounted for more than 94 percent of all records.
-
-- The analysis identified 640 comparable MS DRG procedures reported by at least three hospitals.
-
-- Duke Raleigh Hospital and UNC Rex Healthcare shared 636 matching MS DRG procedures with comparable gross and cash pricing fields.
-
-- UNC Rex Healthcare reported the lower gross charge for 55.82 percent of the 636 matching procedures.
-
-- Duke Raleigh Hospital reported the lower cash price for 94.34 percent of matching procedures.
-
-- Duke Raleigh Hospital had an average cash discount of approximately 73 percent, compared with approximately 40 percent at UNC Rex Healthcare.
-
-- The average published cash charge at Duke Raleigh Hospital was approximately $21,372 lower than the average published cash charge at UNC Rex Healthcare.
-
-- The largest gross charge difference for a matching MS DRG procedure exceeded $432,000.
-
-- Holly Hill Hospital reported Revenue Codes rather than comparable MS DRG procedures and could not participate in the MS DRG pricing comparison.
-
-- Some hospitals reported the same MS DRG procedures without providing the same pricing fields, limiting direct comparisons.
+| Page | Decision supported |
+|---|---|
+| Executive Overview | Understand dataset scope, reporting mix and comparable coverage. |
+| Reporting Completeness and Data Availability | Identify gaps in gross, cash, minimum and maximum negotiated charge fields. |
+| Comparable MS-DRG Pricing Analysis | Compare gross and cash pricing and average cash discounts for matched groups. |
+| MS-DRG Procedure Price Explorer | Investigate reported prices by hospital and MS-DRG; identify unavailable fields. |
+| MS-DRG Gross Charge Difference Analysis | Prioritize the twenty largest matched gross-charge differences for review. |
+| Methodology, Definitions, and Limitations | Interpret results consistently and understand comparison constraints. |
 
 ## Report files
 
@@ -206,30 +117,21 @@ Documents:
 - [Full dashboard PDF](Hospital_Price_Transparency_Sheeler_FinalPDF.pdf)
 - [Dashboard preview](HospitalPriceTransparencyDataProjectSneakPeek.png)
 
-The report template and PDF are available for review. The README describes the Python and SQL workflow; the full source pipeline and original pricing files are not included in the documented repository files.
+The template and PDF are available for review. The full source pipeline and original pricing files are not included in this repository, so independent end-to-end reproduction is not currently supported.
 
-## Project Conclusion
+## Limitations
 
-This project found that public access to hospital pricing files does not automatically create meaningful transparency.
+- Published gross charges, discounted cash prices and negotiated price ranges are different measures; none necessarily represents the amount collected or the patient's final responsibility.
+- Insurance benefits, deductibles, negotiated arrangements, financial assistance, facility fees and additional services can affect actual costs.
+- Matching MS-DRG identifiers improves comparability but does not establish identical clinical services, billing scope, quality, case mix or cost.
+- Missing pricing fields are not zero prices. Reporting gaps alone do not establish regulatory noncompliance.
+- Record counts represent published pricing records, not patient volumes or unique services. Averages across the matched groups do not establish volume-weighted financial impact.
+- The project does not measure actual payments, service costs, margins, patient outcomes or the causal effect of pricing policies.
 
-Differences in file structure, coding systems, pricing field availability, and reporting completeness required extensive preparation before reliable comparisons could be performed.
+## Conclusion
 
-Patients ultimately benefit from improved healthcare price transparency, but healthcare organizations, researchers, and regulators are in the strongest position to improve reporting quality.
+The central business finding is that price transparency is a data quality and decision-support problem as much as a publication problem. Standardizing hospital pricing records makes it possible to identify meaningful benchmarking opportunities, distinguish gross and cash price positioning, and direct limited analyst time toward the most important data gaps and pricing exceptions.
 
-Additional reporting requirements, standardized file submissions, consistent procedure identifiers, complete pricing fields, and stronger accountability for inadequate submissions could make hospital pricing data more accurate, comparable, and useful.
+The dashboard provides a structured starting point for hospital finance, revenue cycle and data governance teams to ask better questions. Actual pricing, contracting or financial decisions require additional internal data and validation.
 
-Publishing pricing files is only the first step. Meaningful transparency requires information that is complete, standardized, accessible, and understandable.
-
-## Important Limitations
-
-- Published hospital prices may differ from what a patient ultimately pays because insurance coverage, negotiated benefits, deductibles, facility fees, and additional services can affect final costs.
-
-- Hospitals used different reporting structures, pricing methodologies, and coding systems.
-
-- Not every hospital reported every pricing field for each procedure.
-
-- Gross and cash comparisons were limited to hospitals with available values for those fields.
-
-- Record counts represent published pricing records, not patient visits or unique services.
-
-- The analysis evaluates published prices and reporting quality. It does not estimate final patient responsibility.
+Independent educational portfolio project; not affiliated with the hospitals analyzed.
