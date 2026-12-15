@@ -23,16 +23,30 @@ The project addresses four business questions:
 
 ## Intended audience and business value
 
+**Primary consumers:** Hospital finance, revenue cycle management and pricing strategy teams. These teams are best positioned to use the dashboard for competitive benchmarking, self-pay pricing reviews and targeted investigation of pricing discrepancies.
+
+**Secondary consumers:** Healthcare consulting firms, managed care and insurance teams, hospital executives, data governance and compliance teams, and healthcare researchers. They can use the results as preliminary market intelligence or to assess reporting quality.
+
+**Ultimate beneficiaries:** Patients, particularly uninsured and self-pay patients seeking planned, non-emergency care. Patient financial advocates can use published cash-price information as a starting point for obtaining verified estimates. The dashboard itself is designed for professional analysts, not as a consumer-facing price estimator.
+
 | Stakeholder | Business need | How the analysis can help |
 |---|---|---|
 | Hospital finance and FP&A | Understand relative published price positioning | Benchmark comparable MS-DRGs and identify pricing outliers for further financial review |
 | Revenue cycle and pricing teams | Review self-pay pricing and chargemaster policies | Compare gross charges, cash charges and implied cash discounts; flag services for policy review |
-| Managed care and contracting teams | Prepare for payer and market discussions | Use published pricing ranges as preliminary market intelligence, subject to payer, plan and service comparability checks |
-| Data governance and compliance teams | Improve the usability of published pricing files | Identify missing fields, inconsistent codes and reporting formats that require investigation |
+| Healthcare consulting firms | Assess regional competitive positioning for clients | Identify pricing differences and reporting gaps for further market research |
+| Hospital executives | Prioritize strategic initiatives | Direct analyst resources toward pricing exceptions and reporting quality improvements |
+| Managed care and insurance teams | Prepare for payer and market discussions | Use published pricing ranges as preliminary market intelligence, subject to payer, plan and service comparability checks |
+| Data governance and compliance teams | Improve the usability of published pricing files | Investigate missing fields, inconsistent codes and reporting formats |
 | Healthcare researchers and policy analysts | Evaluate the practical usefulness of transparency data | Quantify reporting coverage and document barriers to reliable comparisons |
-| Patient financial advocates | Help patients understand published pricing options | Identify available cash-price information for further verification with providers; not an individualized estimate |
+| Patient financial advocates | Help patients understand published pricing options | Identify available cash-price information for verification with providers; not an individualized estimate |
 
-The primary audience is hospital finance, revenue cycle and pricing leadership. Patients are potential downstream beneficiaries of more usable information, rather than the direct users of this analytical report.
+### Illustrative business use case
+
+Suppose a financial analyst at UNC Rex Healthcare is asked to assess regional self-pay price positioning. Across 636 matching MS-DRGs, Duke Raleigh reported lower cash prices in 94.34% of comparisons. Average published cash discounts were approximately 73% at Duke Raleigh and 40% at UNC Rex, and Duke Raleigh's average published cash charge was approximately $21,372 lower.
+
+These findings could help finance and revenue cycle leadership prioritize a review of self-pay pricing policies, investigate selected service groups and evaluate whether pricing adjustments could improve affordability while maintaining financial sustainability. Actual encounter volumes, reimbursement, costs, financial assistance policies and patient demand would be needed before estimating financial impact or recommending a specific price change.
+
+This is a hypothetical use case, not work commissioned by either hospital or evidence that either organization implemented the recommendations.
 
 ## Dashboard preview
 
