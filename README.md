@@ -1,6 +1,8 @@
-# Raleigh Hospital Price Transparency Analysis
+# Raleigh Hospital Pricing | Competitive Benchmarking & Data Quality
 
-**Business question:** Can hospital finance teams reliably compare published prices across regional competitors, and does lower gross pricing imply lower self-pay pricing?
+**Tech stack:** Python/Pandas · SQL Server · Power BI/DAX (documented workflow)
+
+Hospital finance and revenue cycle teams need comparable pricing data before benchmarking competitors. This project examines 718,778 published pricing records across five Raleigh-area hospitals, focusing on reporting completeness and shared inpatient classification codes (MS-DRGs). **The executive dashboard identifies 640 MS-DRGs shared by at least three hospitals, while more than 94% of raw records use revenue or chargemaster codes.**
 
 **Audience:** Hospital finance, revenue cycle and pricing teams; healthcare consultants and data governance teams. Patients are downstream beneficiaries, especially uninsured/self-pay patients seeking planned care.
 
@@ -14,25 +16,25 @@
 
 | Evidence | Why it matters |
 |---|---|
-| UNC Rex had lower gross charges for 55.82% of 636 matching MS-DRGs; Duke Raleigh had lower cash prices for 94.34%. | Gross charges alone can misrepresent competitive self-pay positioning. |
-| Average published cash discounts were about 73% at Duke and 40% at UNC Rex. | Revenue cycle teams should investigate differences in discount policies and service mix. |
-| The largest matched gross-charge difference exceeded $432,000. | Large discrepancies warrant source, coding and billing-scope validation before any pricing decision. |
-| Only 640 MS-DRGs were reported by at least three hospitals; Holly Hill lacked comparable MS-DRGs. | Reporting scope and inconsistent coding constrain meaningful market comparisons. |
+| 640 MS-DRGs were shared by at least three hospitals. | Shared inpatient classification codes provide a starting point for comparable pricing analysis. |
+| Duke Raleigh contributed 57.66% of all records. | Raw record counts are uneven across providers; pooled averages may be misleading. |
+| Revenue and chargemaster codes account for more than 94% of published records. | Code type and reporting scope matter when defining comparable groups. |
+| Holly Hill contributed 155 records (0.02% of the dataset). | Differences in reporting coverage limit cross-hospital comparisons. |
 
-**Recommended action:** Benchmark gross and cash charges separately; prioritize extreme differences and missing fields for review. Before changing prices, combine verified comparisons with internal volumes, reimbursement, costs and financial assistance policies.
+**Recommended action:** Establish a repeatable completeness review and restrict benchmarking to comparable code groups. Review gross and cash charges separately; before changing prices, incorporate internal volumes, reimbursement, costs and financial assistance policies.
 
 ## Technical approach and validation
 
-- **ChatGPT-assisted Python/Pandas:** Standardized 718,778 pricing records from five hospitals with different file formats, preserving meaningful payer-level records.
-- **SQL Server:** Normalized MS-DRG identifiers, assessed field completeness, identified shared groups and created four documented reporting views.
-- **Comparison design:** Used matching MS-DRGs instead of comparing all raw records; record counts and missing price availability were assessed. Missing values were not interpreted as zero prices.
+- **ChatGPT-assisted Python/Pandas:** Documented workflow: standardized hospital files into a combined pricing dataset.
+- **SQL Server:** Documented workflow: normalized MS-DRG identifiers and assessed completeness and shared groups.
+- **Comparison design:** Used matching MS-DRGs instead of comparing all raw records; the published overview shows record counts by hospital and code type. Missing prices should not be treated as zero.
 - **Power BI/DAX:** Built a six-page report covering data quality, comparative pricing and outlier exploration.
 
 **Join validation:** A comparison should produce the intended hospital-by-MS-DRG grain. Before trusting a join, check uniqueness on each side at that grain, unmatched keys and row counts before/after matching. These are recommended verification steps; the original Python and SQL source files are not published here, so their execution cannot be independently confirmed from this repository.
 
 ## Project files
 
-[Detailed methodology](METHODOLOGY.md) · [Full dashboard PDF](Hospital_Price_Transparency_Sheeler_FinalPDF.pdf) · [Power BI template](Hospital_Price_Transparency_Sheeler.pbit)
+[Published pricing file source](https://hospitalpricingfiles.org/) · [Detailed methodology and documented price comparisons](METHODOLOGY.md) · [Full dashboard PDF](Hospital_Price_Transparency_Sheeler_FinalPDF.pdf) · [Power BI template](Hospital_Price_Transparency_Sheeler.pbit)
 
 ## Limitations
 
